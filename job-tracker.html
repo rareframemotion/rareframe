@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deandre's Job Tracker</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "Segoe UI", Arial, sans-serif; background: #101418; color: #e8ecf1; padding: 24px 16px 60px; }
+  .wrap { max-width: 860px; margin: 0 auto; }
+  h1 { font-size: 28px; margin-bottom: 4px; }
+  .sub { color: #9fb0c3; font-size: 14px; margin-bottom: 24px; }
+  h2 { font-size: 19px; margin: 28px 0 12px; border-bottom: 2px solid #2a3442; padding-bottom: 6px; }
+  .card { background: #171d24; border: 1px solid #2a3442; border-radius: 10px; padding: 14px 16px; margin-bottom: 10px; }
+  .card .when { color: #f5b942; font-weight: 700; font-size: 14px; }
+  .card .what { font-size: 16px; font-weight: 600; margin: 2px 0; }
+  .card .detail { color: #9fb0c3; font-size: 14px; line-height: 1.45; }
+  .urgent { border-color: #b3543f; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid #2a3442; vertical-align: top; }
+  th { color: #9fb0c3; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+  .chip { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+  .interview { background: #14532d; color: #bbf7d0; }
+  .pending { background: #374151; color: #e5e7eb; }
+  .review { background: #1e3a5f; color: #bfdbfe; }
+  .action { background: #7c2d12; color: #fed7aa; }
+  .closed { background: #3f1d1d; color: #fca5a5; }
+  .todo-item { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; border-bottom: 1px solid #2a3442; font-size: 15px; }
+  .todo-item:last-child { border-bottom: none; }
+  .todo-item input { width: 18px; height: 18px; margin-top: 2px; accent-color: #f5b942; }
+  .todo-item.done span { text-decoration: line-through; color: #9fb0c3; }
+  textarea { width: 100%; min-height: 90px; background: #0d1117; color: #e8ecf1; border: 1px solid #2a3442; border-radius: 8px; padding: 10px; font-size: 14px; font-family: inherit; }
+  .hint { color: #9fb0c3; font-size: 13px; margin-top: 6px; line-height: 1.5; }
+  .count { color: #f5b942; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Job Tracker</h1>
+  <p class="sub">Deandre Kaough &middot; Darby, PA &middot; Target $18+/hr &middot; Last updated by Muse: Dec 1, 2026<br>
+  Muse updates this file from applications, inboxes, and interview scheduling, then pushes it here. You pull it in Cursor, check things off, add notes, and push back.</p>
+
+  <h2>This Week</h2>
+
+  <div class="card urgent">
+    <div class="when">Wed Dec 2, 12:00 PM</div>
+    <div class="what">TD Bank video interview: Relationship Banker I, Drexel Hill</div>
+    <div class="detail">Microsoft Teams, camera ON. Recruiter: Drew Fleming. Meeting ID 230 222 098 163 439 2, passcode Fa3vS9Gq. Job R_1513685.</div>
+  </div>
+
+  <div class="card">
+    <div class="when">Wed Dec 2, 4:00 PM</div>
+    <div class="what">Broadway Consulting video interview: Remote Customer Support Rep</div>
+    <div class="detail">Interview link is emailed beforehand. Watch the inbox.</div>
+  </div>
+
+  <div class="card urgent">
+    <div class="when">Wed Dec 2, 11:59 PM deadline</div>
+    <div class="what">B-Smart business program application closes</div>
+    <div class="detail">Application is part done (pages 1 to 5). Pages 6 to 9 and the 2026 revenue question still need finishing with Muse.</div>
+  </div>
+
+  <div class="card urgent">
+    <div class="when">Thu Dec 3, 9:26 AM deadline</div>
+    <div class="what">Citizens Bank HireVue due</div>
+    <div class="detail">Banker job 49705, $25+/hr. Do the HireVue before the deadline: sus.hvue.io/mV3oQXHZwXWNgcdg. Prep sheet is in your files (hirevue-prep-bofa-citizens.md).</div>
+  </div>
+
+  <div class="card">
+    <div class="when">Thu Dec 3, 10:00 AM</div>
+    <div class="what">TSA exam: Transportation Security Officer</div>
+    <div class="detail">Pearson VUE, Neighbor to Neighbor CDC, 814 Clifton Ave, Sharon Hill, PA 19079. Bring photo ID. Registration ID 551953324.</div>
+  </div>
+
+  <div class="card">
+    <div class="when">Thu Dec 3, 3:00 to 3:15 PM</div>
+    <div class="what">Sodexo phone interview: Admirals Club Dishwasher, PHL, $20.25/hr</div>
+    <div class="detail">Interviewer Lashonda Williams, arranged by Dexi. They call you at 223-370-6138.</div>
+  </div>
+
+  <div class="card">
+    <div class="when">Fri Dec 4, 1:30 PM</div>
+    <div class="what">Wells Fargo phone interview: Teller, Part Time, Havertown</div>
+    <div class="detail">You dial in: +1 262-264-7499, Guest Code 842 32 06. Contact: Debi Walton. Job R-589226.</div>
+  </div>
+
+  <h2>Only You Can Do These</h2>
+  <div class="card" id="todoList">
+    <label class="todo-item"><input type="checkbox" data-k="hirevue"><span>Record the Citizens HireVue before Thu Dec 3, 9:26 AM</span></label>
+    <label class="todo-item"><input type="checkbox" data-k="bsmart"><span>Finish the B-Smart application with Muse before Wed Dec 2, 11:59 PM</span></label>
+    <label class="todo-item"><input type="checkbox" data-k="unifi"><span>Call the Unifi Philadelphia hiring center to schedule the Wheelchair Agent interview (their confirmation asked you to)</span></label>
+    <label class="todo-item"><input type="checkbox" data-k="usps"><span>Create your USPS Careers password so Muse can build the profile and apply to the 6 Darby area postings</span></label>
+    <label class="todo-item"><input type="checkbox" data-k="shshaner"><span>Shaner Hotels follow-up: fill the Tax Credit Form only if it does not ask for your SSN. Stop if it does</span></label>
+  </div>
+  <p class="hint">Checkboxes save on this computer automatically.</p>
+
+  <h2>Applications Pipeline <span class="count">(about 30 in)</span></h2>
+  <table>
+    <tr><th>Company / Role</th><th>Pay</th><th>Status</th></tr>
+    <tr><td>TD Bank, Relationship Banker I (plus 8 other TD applications)</td><td>Not listed</td><td><span class="chip interview">Interview Dec 2</span></td></tr>
+    <tr><td>Broadway Consulting, Remote Customer Support Rep</td><td>Not listed</td><td><span class="chip interview">Interview Dec 2</span></td></tr>
+    <tr><td>Citizens Bank, Banker (Job 49705)</td><td>$25+/hr</td><td><span class="chip action">HireVue due Dec 3</span></td></tr>
+    <tr><td>TSA, Transportation Security Officer</td><td>Federal scale</td><td><span class="chip interview">Exam Dec 3</span></td></tr>
+    <tr><td>Sodexo, Admirals Club Dishwasher, PHL</td><td>$20.25/hr</td><td><span class="chip interview">Interview Dec 3</span></td></tr>
+    <tr><td>Wells Fargo, Teller Part Time, Havertown</td><td>Not listed</td><td><span class="chip interview">Interview Dec 4</span></td></tr>
+    <tr><td>Sodexo, Food Prep Helper</td><td>$19.50/hr</td><td><span class="chip review">Passed screening, interviewer reaching out</span></td></tr>
+    <tr><td>Unifi (PHL), Prospect Wheelchair Agent</td><td>$18.54/hr</td><td><span class="chip action">You call to schedule</span></td></tr>
+    <tr><td>Unifi (PHL), Delta Cabin Agent</td><td>$18.54/hr</td><td><span class="chip pending">Submitted Dec 1</span></td></tr>
+    <tr><td>Unifi (PHL), Janitorial Agent</td><td>$18.99/hr</td><td><span class="chip pending">Submitted Dec 1</span></td></tr>
+    <tr><td>Piedmont Airlines, Customer Service Gate Agent (R1014647)</td><td>$18.54/hr</td><td><span class="chip pending">Pending</span></td></tr>
+    <tr><td>Piedmont Airlines, Ramp Agent (R1014570)</td><td>$18.54/hr</td><td><span class="chip pending">Pending</span></td></tr>
+    <tr><td>Shaner Hotels, Guest Room Attendant, Residence Inn PHL Airport</td><td>Not listed</td><td><span class="chip review">Under Consideration</span></td></tr>
+    <tr><td>Bank of America, Relationship Banker</td><td>Not listed</td><td><span class="chip review">HireVue completed Nov 29</span></td></tr>
+    <tr><td>Capital One, Sr Customer Service Coordinator</td><td>Not listed</td><td><span class="chip review">Assessment completed Nov 28</span></td></tr>
+    <tr><td>United Airlines, Flight Attendant (FA2026-6)</td><td>Airline scale</td><td><span class="chip review">Under Review, assessment done</span></td></tr>
+    <tr><td>PFFCU, Member Service Specialist I</td><td>$20/hr</td><td><span class="chip pending">Submitted</span></td></tr>
+    <tr><td>Penn Medicine, Patient Engagement Associate</td><td>$41,600 target</td><td><span class="chip pending">Submitted Nov 26</span></td></tr>
+    <tr><td>Confidentiel, Call Center Rep (remote)</td><td>$65K/yr</td><td><span class="chip pending">Submitted Dec 1</span></td></tr>
+    <tr><td>Grit Pest, Customer Solutions Expert (remote)</td><td>$41K to $52K</td><td><span class="chip pending">Submitted Dec 1</span></td></tr>
+    <tr><td>Divine Talent, Entry Level Data Analyst (remote)</td><td>Not listed</td><td><span class="chip pending">Submitted Dec 1</span></td></tr>
+    <tr><td>MagnaCare, Customer Service Rep (remote)</td><td>Not listed</td><td><span class="chip pending">Submitted</span></td></tr>
+    <tr><td>FindCore, IT Support Analyst (remote)</td><td>Listed in GBP, verify</td><td><span class="chip pending">Submitted Nov 30</span></td></tr>
+    <tr><td>FindCore, Data Analyst (remote)</td><td>Listed in GBP, verify</td><td><span class="chip pending">Submitted Nov 30</span></td></tr>
+    <tr><td>Synapticure, Care Coordinator (remote)</td><td>$24 to $25/hr</td><td><span class="chip pending">Submitted Nov 27</span></td></tr>
+    <tr><td>Pomelo Care, Patient Care Coordinator (remote)</td><td>$19.23 to $24.04/hr</td><td><span class="chip pending">Submitted Nov 27</span></td></tr>
+    <tr><td>YMCA, 4 applications</td><td>Varies</td><td><span class="chip pending">Submitted Nov 26</span></td></tr>
+    <tr><td>PrimeFlight, 5 roles via Indeed</td><td>Varies</td><td><span class="chip pending">Submitted Nov 26</span></td></tr>
+  </table>
+
+  <h2>Closed</h2>
+  <table>
+    <tr><td>Optum</td><td><span class="chip closed">Rejected Nov 20</span></td></tr>
+    <tr><td>Mainspring Energy</td><td><span class="chip closed">Rejected Nov 25</span></td></tr>
+    <tr><td>Hyde Park Lounge, Cleaner</td><td><span class="chip closed">Rejected Nov 26</span></td></tr>
+  </table>
+
+  <h2>Your Notes</h2>
+  <textarea id="notes" placeholder="Type notes here. They save on this computer. When you push this file back to GitHub, Muse reads them and acts on them."></textarea>
+  <p class="hint">How this stays current: Muse applies to jobs and reads your inboxes every day, updates this page, and pushes it to the rareframe repo. In Cursor: pull to get the newest version, check boxes, add notes, commit and push, and Muse picks it up from there.</p>
+</div>
+
+<script>
+  document.querySelectorAll('#todoList input[type=checkbox]').forEach(function (cb) {
+    var key = 'jobtracker-' + cb.getAttribute('data-k');
+    if (localStorage.getItem(key) === '1') { cb.checked = true; cb.closest('.todo-item').classList.add('done'); }
+    cb.addEventListener('change', function () {
+      localStorage.setItem(key, cb.checked ? '1' : '0');
+      cb.closest('.todo-item').classList.toggle('done', cb.checked);
+    });
+  });
+  var notes = document.getElementById('notes');
+  notes.value = localStorage.getItem('jobtracker-notes') || '';
+  notes.addEventListener('input', function () { localStorage.setItem('jobtracker-notes', notes.value); });
+</script>
+</body>
+</html>
